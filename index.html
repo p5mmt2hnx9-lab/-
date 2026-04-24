@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FERD VIP - HYPER NEON</title>
+    <style>
+        /* ການຕັ້ງຄ່າສີ Neon */
+        :root {
+            --neon-color: #ff004c;
+            --bg-color: #050505;
+            --panel-bg: #0f0f0f;
+        }
+
+        body { 
+            background: var(--bg-color); 
+            color: white; 
+            font-family: 'Arial', sans-serif; 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; margin: 0; 
+        }
+
+        /* ຕົວແຜງເມນູທີ່ມີແສງ Glow ອ້ອມ */
+        .panel { 
+            width: 350px; 
+            background: var(--panel-bg); 
+            border: 2px solid var(--neon-color); 
+            border-radius: 20px; 
+            box-shadow: 0 0 15px var(--neon-color), inset 0 0 10px var(--neon-color);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header ທີ່ມີແສງໄຟແລ່ນ */
+        .header { 
+            padding: 20px; 
+            text-align: center; 
+            background: rgba(255, 0, 76, 0.1);
+            border-bottom: 1px solid var(--neon-color);
+            text-shadow: 0 0 10px var(--neon-color);
+            font-weight: bold;
+            font-size: 22px;
+            letter-spacing: 3px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; text-shadow: 0 0 20px var(--neon-color); }
+            100% { opacity: 0.8; }
+        }
+
+        .menu-body { padding: 20px; }
+
+        /* ແທບເມນູທີ່ມີແສງ */
+        .item { 
+            display: flex; justify-content: space-between; align-items: center;
+            background: #151515; padding: 15px; margin-bottom: 10px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        /* ເວລາເປີດໃຊ້ ຈະມີແສງໄຟຂຶ້ນ */
+        .item.active {
+            border-color: var(--neon-color);
+            box-shadow: 0 0 10px var(--neon-color);
+        }
+
+        .item span { font-size: 14px; font-weight: bold; }
+
+        /* ປຸ່ມ Toggle ແບບມີແສງ */
+        .switch { position: relative; width: 45px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { 
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0; 
+            background: #222; border-radius: 20px; transition: 0.4s; 
+        }
+        .slider:before { 
+            content: ""; position: absolute; height: 16px; width: 16px; 
+            left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.4s; 
+        }
+        input:checked + .slider { background: var(--neon-color); box-shadow: 0 0 10px var(--neon-color); }
+        input:checked + .slider:before { transform: translateX(23px); }
+
+        /* ປຸ່ມ Start ແບບ RGB */
+        .btn-start { 
+            width: 100%; padding: 15px; border: none; background: var(--neon-color);
+            color: white; font-weight: bold; font-size: 18px; cursor: pointer;
+            box-shadow: 0 0 20px var(--neon-color);
+            transition: 0.3s;
+        }
+        .btn-start:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <div class="header">『 𝐅𝐄𝐑𝐃-𝐗 𝐍𝐄𝐎𝐍 』</div>
+    
+    <div class="menu-body">
+        <div class="item" id="i1">
+            <span>AIMLOCK AUTO</span>
+            <label class="switch">
+                <input type="checkbox" onchange="toggleGlow('i1')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="item" id="i2">
+            <span>MAGIC BULLET</span>
+            <label class="switch">
+                <input type="checkbox" onchange="toggleGlow('i2')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="item" id="i3">
+            <span>ANTENNA 100M</span>
+            <label class="switch">
+                <input type="checkbox" onchange="toggleGlow('i3')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button class="btn-start" onclick="start()">ACTIVATE SYSTEM</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ຟັງຊັນເຮັດໃຫ້ແທບເມນູເຮືອງແສງເວລາເປີດ
+    function toggleGlow(id) {
+        document.getElementById(id).classList.toggle('active');
+    }
+
+    function start() {
+        alert("INJECTING HYPER NEON SCRIPT...");
+    }
+</script>
+
+</body>
+</html>
